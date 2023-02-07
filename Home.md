@@ -1,7 +1,7 @@
 <img src="https://avatars.githubusercontent.com/u/122211421?s=300&v=4" alt="WARP Wallbox" align="right"/>
 
-Dieses Projekt ermöglicht es, die [Tinkerforge WARP-Firmware](https://github.com/Tinkerforge/esp32-firmware) als Alternative Firmware für die [EN+ 11kW Smart Home Series Wallbox](https://www.en-plustech.com/smart-home-series-ce.html) (AC011K) zu verwenden.
-Diese Wallbox ist z.B. von Autoaid als _Intelligent Wallbox 11kW_ und von Entratek als _Power Dot Eco_ erhältlich ist.
+Dieses Projekt ermöglicht es, die [Tinkerforge WARP-Firmware](https://github.com/Tinkerforge/esp32-firmware) als alternative Firmware für die [EN+ 11kW Smart Home Series Wallbox](https://www.en-plustech.com/smart-home-series-ce.html) (AC011K) zu verwenden.
+Diese Wallbox ist z.B. von Autoaid als _Intelligent Wallbox 11kW_ und von Entratek als _Power Dot Eco_ erhältlich.
 Inzwischen gibt es sie auch von AMS Energy und mit EVSEDO-Branding bei Otto, Saturn, Mediamarkt und Amazon. <!-- <sup>affiliate</sup> (mit [4-Meter](https://amzn.to/3l0tX6b), [7-Meter](https://amzn.to/3wWyiKi) Kabel). --> 
 
 # Warum eine alternative Firmware?
@@ -17,7 +17,7 @@ Damit lässt sich beispielsweise relativ einfach eine Solar-Überschussladung re
 
 <img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/warp-more-hardware-ac011k-web-ui-status-page.png" alt="screenshot of the warp web ui" width="50%" align="right"/>
 
-Die Version 2.0.11 der WARP Firmware hat folgende Features:
+Die Version 2.0.11 der WARP-Firmware hat folgende Features:
 * Bedienung, Konfiguration und Monitoring über eigene Web-Oberfläche
 * Betrieb als Access Point oder als WiFi Client
 * Firmware-Aktualisierung über Web-Oberfläche
@@ -26,8 +26,8 @@ Die Version 2.0.11 der WARP Firmware hat folgende Features:
 * Ändern der Ladestromstärke ohne Ladeunterbrechung
 * Ladetracker zur Aufzeichnung der Ladevorgänge mit Verbrauchsanzeige
 * Nutzerverwaltung
-* RFID-Ladestart und -stop (incl. Verbrauchszuweisung im Ladetracker)
-* Lastmanagement (zur Verteilung des maximal zu verwendenden Ladestroms bei bis zu 10 Wallboxen)
+* RFID-Ladestart und -stop (inkl. Verbrauchszuweisung im Ladetracker)
+* Lastmanagement (zur Verteilung des maximal verwendbaren Ladestroms bei bis zu 10 Wallboxen)
 * MQTT-Unterstützung für externe Steuerung und Monitoring
 * HTTP-API verfügbar
 * Real Time Clock und Network Time Protocol für korrekte Zeitstempel im Ladetracker sowie im Log 
@@ -37,9 +37,9 @@ Da es sich um eine Beta-Version handelt, sind einige Funktionen noch nicht imple
 * Die Konfiguration wird nicht (korrekt) von der Vorgängerversion zur aktuellen Version übertragen.
 * Die Werte auf der Seite des Ladecontrollers unter Low-Level-Zustand sind zum großen Teil auf der Hardware nicht verfügbar bzw. noch nicht implementiert und daher 0.
 * Ebenso die Messwerte unter Details beim Stromzähler.
-* Auch der Stromverbrauch seit dem letzten Zurücksetzen ist nicht korrekt (und der Reset funktioniert nicht)
-* Im Ereignis-Log werden zum teils unnötig technische Details angezeigt.
-* DNS funktioniert evtl. nicht. Verwenden Sie im Zweifel IP-Adressen.
+* Auch der Stromverbrauch seit dem letzten Zurücksetzen ist nicht korrekt (und der Reset funktioniert nicht.)
+* Im Ereignis-Log werden zum Teil unnötige technische Details angezeigt.
+* DNS funktioniert nur, wenn Access Point und Ihr Heim-WiFi in verschiedenen IP-Bereichen liegen (z.B. 10.0.x.x und 192.168.x.x). Verwenden Sie im Zweifel IP-Adressen.
 
 Weitere Probleme sind im [Issue Tracker](https://github.com/warp-more-hardware/esp32-firmware/issues) festgehalten.
 Wenn Ihnen noch etwas auffällt, tragen Sie es bitte dort ein.
@@ -70,18 +70,18 @@ Die Hauptplatine der Wallbox enthält zwei Mikroprozessoren mit den folgenden Au
 Zusätzlich gibt es eine **Aufsteckplatine** mit folgenden Funktionen:
 * RFID-Kartenleser
 * LED-Statusanzeige
-
+<br />
 <img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/AC011K_Wallbox_Schaltplan.png" alt="Schaltplan"/>
-
+<br />
 Der GD-Chip kommuniziert mit dem ESP32 und der Aufsteckplatine über getrennte serielle UART-Verbindungen.
 Wenn eine Micro-SD-Karte eingesteckt ist, speichert die Original-Firmware darauf Log-Files.
-SD-Karten werden von der warp-more-hardware Firmware derzeit nicht unterstützt.
+SD-Karten werden von dieser Firmware derzeit nicht unterstützt.
 Die CAN-Schnittstelle und die RS485-Schnittstelle werden von der Firmware derzeit nicht verwendet.
 
 # Safety first
 Beide Mikroprozessoren haben ihre eigene Firmware.
 Dieses Projekt ersetzt nur die ESP32-Firmware.
-Alle sicherheitsrelevanten Funktionen, für die der GD-Chip zuständig ist, bleiben erhalten.
+Alle für die elektrische Sicherheit relevanten Funktionen, für die der GD-Chip zuständig ist, bleiben erhalten.
 
 # Vorsicht ist die Mutter der Porzellankiste
 Zunächst ein unvermeidlicher Hinweis:
@@ -116,10 +116,7 @@ Der Flash-Inhalt sollte in einer Datei namens ESP-backup-8MB.bin gespeichert wer
 2. Dann laden Sie die neueste ESP32-Firmware ([warpAC011K_firmware_2_0_11_00000000_merged.bin](https://github.com/warp-more-hardware/esp32-firmware/releases/download/warpAC011K_firmware.2.0.11/warpAC011K_firmware_2_0_11_00000000_merged.bin)) herunter und flashen Sie diese: 
 `esptool.py --chip esp32 --port COM3 write_flash -z --flash_size detect 0x1000 warpAC011K_firmware_2_0_11_00000000_merged.bin`
 3. Trennen Sie die Verbindung zwischen GPIO0 und GND und drücken Sie die Reset-Taste SW1 auf der Wallbox-Hauptplatine oder schalten Sie die Wallbox aus und wieder ein, um die alternative Firmware zu starten.
-4. Verbinden Sie sich mit dem neuen WiFi-Netzwerk **AC011K-12345678901234** der Wallbox.
-Die Ziffernfolge entspricht dabei der Seriennummer Ihrer Wallbox.
-Öffnen Sie http://10.0.0.1 in einem Webbrowser zum Testen oder Konfigurieren der Einstellungen.
-Die Konfiguration der WLAN-Verbindung finden Sie im Menü.
+4. In der WLAN-Liste Ihres Computers oder Mobiltelefons sollte nach kurzer Zeit der Access Point Ihrer Wallbox als neues WiFi-Netzwerk **AC011K-12345678901234** erscheinen. Die Ziffernfolge entspricht dabei der Seriennummer Ihrer Wallbox. Verbinden Sie sich mit diesem neuen Netzwerk und öffnen Sie http://10.0.0.1 in einem Webbrowser zum Testen oder Konfigurieren der Einstellungen. Die Konfiguration der WLAN-Verbindung finden Sie im Menü.
 
 Das war's.
 
@@ -130,7 +127,7 @@ Das war's.
 # Von nun an _over the air_
 Auf neuere Versionen können Sie ab jetzt direkt via WiFi/OTA in der WARP-Firmware aktualisieren.
 
-Achten Sie darauf, dass Sie nur Versionen aus dem _warp-more-hardware_ Projekt verwenden.
+Achten Sie darauf, dass Sie nur Versionen aus dem _warp-more-hardware_-Projekt verwenden.
 
 Falls die Wallbox einmal wegen Fehlkonfiguration nicht mehr korrekt funktionieren sollte, können Sie die gesamte Konfiguration auf den Auslieferungszustand zurücksetzen, indem Sie den Taster SW2 auf der Wallbox-Hauptplatine mehr als 10 Sekunden lang gedrückt halten.
 Die Bedienoberfläche ist dann wieder - wie direkt nach dem Flashen - über den Access Point erreichbar.
@@ -144,37 +141,36 @@ Getestet haben wir
 * 1.1.538
 * 1.1.805
 * 1.1.812
-* 1.2.460 (1A Schritte beim Einstellen der Ladestromstärke, RFID Unterstützung)
+* 1.2.460 (1A-Schritte beim Einstellen der Ladestromstärke, RFID-Unterstützung)
 
-Intensiv getestet haben wir nur mit der GD Firmware Version 1.2.460.
+Intensiv getestet haben wir nur mit der GD-Firmware-Version 1.2.460.
 Auch wenn wir bei unseren Tests keine wesentlichen Funktionsunterschiede zu den anderen Versionen bemerkt haben, empfehlen wir die Version 1.2.460.  
 Von Version 1.1.212 möchten wir eher abraten. 
 Hier funktioniert der RFID-Kartenleser nicht.
 Außerdem ist die maximale Stromstärke zwar in Schritten von 1 Ampere einstellbar, in der Praxis werden aber nur 8, 10, 13 und 16 Ampere genutzt.
 
-Umschalten von 3 Phasen auf eine Phase ist generell nicht möglich.
+Umschalten von drei Phasen auf eine Phase ist mit dieser Firmware nicht möglich.
 
 Wir sind zuversichtlich, dass unsere alternative ESP32-Firmware auch mit anderen GD-Firmware-Versionen funktioniert.
-Die dritte Nachkommastelle der Versionsnummer wird in der Web Oberfläche auf der Seite des Ladecontrollers unter "Hardware-Version des Ladecontrollers" angezeigt.
-Alternativ kann die Version auch im Ereignis-Log, das Sie in der WARP-Oberfläche unter System ansehen können ermittelt werden.
+Der dritte Teil der Versionsnummer wird in der Web Oberfläche auf der Seite des Ladecontrollers unter "Hardware-Version des Ladecontrollers" angezeigt.
+Alternativ können Sie die Version auch im Ereignis-Log, das Sie in der WARP-Oberfläche unter System ansehen können, ermitteln.
 Suchen Sie kurz nach dem Einschalten nach `fw:`.
 Sollte Ihre Wallbox eine noch nicht getestete Version haben, wären wir über Feedback mit Angabe der Versionsnummer dankbar.
 
 Bei Bedarf könnte unsere ESP32-Firmware den GD-Chip sogar direkt mit einer unterstützten Version flashen.
 Die entsprechenden Funktionen sind bereits enthalten, wegen rechtlicher Unwägbarkeiten liefern wir aber die nötigen Firmware-Daten nicht mit.
 
-Allerdings kann jeder die Firmware selbst kompilieren und zuvor das [GD-firmware-downloader.sh](https://github.com/warp-more-hardware/esp32-firmware/blob/master/software/GD-firmware-downloader.sh) Script ausführen um die GD firmware in der empfohlenen Version herunterzuladen.
-Wenn dann vor dem Kompilieren die Umgebungvariable `export PLATFORMIO_BUILD_FLAGS='-DGD_FLASH'` gesetzt wird, wird die WARP firmware mit der Fähigkeit zum Flashen des GD gebaut.
-Der Flashvorgang selbst wird dann im Web Interface auf der _Ladecontroller_ Seite unter _Low-Level-Zustand_ / _Aktionen_ / _Neu flashen_ angestoßen.
-**Es ist wichtig die Box dabei nicht zu stören. Am besten solange der LED Streifen grün flackert nicht die Web Oberfläche benutzen.**
+Allerdings kann jeder die Firmware selbst kompilieren und zuvor das [GD-firmware-downloader.sh](https://github.com/warp-more-hardware/esp32-firmware/blob/master/software/GD-firmware-downloader.sh)-Script ausführen, um die GD-Firmware in der empfohlenen Version herunterzuladen.
+Wenn Sie vor dem Kompilieren die Umgebungvariable `export PLATFORMIO_BUILD_FLAGS='-DGD_FLASH'` setzen, wird die WARP-Firmware mit der Fähigkeit zum Flashen des GD gebaut.
+Den Flashvorgang selbst können Sie dann im Web-Interface auf der _Ladecontroller_-Seite unter _Low-Level-Zustand_ / _Aktionen_ / _Neu flashen_ anstoßen.
+**Es ist wichtig, die Box dabei nicht zu stören. Am besten solange der LED-Streifen grün flackert, nicht die Web Oberfläche benutzen.**
 
 # Der Weg zurück
 Sollten Sie zu der ursprünglichen ESP32-Firmware zurückkehren wollen, gehen Sie wie folgt vor:
 1. Verbinden Sie den USB-Seriell-Adapter wie oben beschrieben und GPIO0 mit GND, um den ESP32 beim nächsten Start in den Programmiermodus zu bringen.
 2. Löschen Sie den vorhandenen Inhalt: `esptool.py --chip esp32 erase_flash`
 3. Flashen Sie die gespeicherte Firmware: `esptool.py --chip esp32 --port COM3 write_flash -z --flash_size detect 0x0 ESP-backup-8MB.bin`
-4.
-Trennen Sie die Verbindung zwischen GPIO0 und GND und drücken Sie die Reset-Taste SW1 auf der Wallbox-Hauptplatine oder schalten Sie die Wallbox aus und wieder ein, um die ursprüngliche Firmware zu starten.
+4. Trennen Sie die Verbindung zwischen GPIO0 und GND und drücken Sie die Reset-Taste SW1 auf der Wallbox-Hauptplatine oder schalten Sie die Wallbox aus und wieder ein, um die ursprüngliche Firmware zu starten.
 
 Anschließend müssen Sie die Wallbox mit der App wieder mit Ihrem Netzwerk verbinden.
 
