@@ -2,7 +2,12 @@
 
 Dieses Projekt ermöglicht es, die [Tinkerforge WARP-Firmware](https://github.com/Tinkerforge/esp32-firmware) als alternative Firmware für die [EN+ 11kW Smart Home Series Wallbox](https://www.en-plustech.com/smart-home-series-ce.html) (AC011K) zu verwenden.
 Diese Wallbox ist z.B. von Autoaid als _Intelligent Wallbox 11kW_ und von Entratek als _Power Dot Eco_ erhältlich.
-Inzwischen gibt es sie auch von AMS Energy und mit EVSEDO-Branding bei Otto, Saturn, Mediamarkt und Amazon. <!-- <sup>affiliate</sup> (mit [4-Meter](https://amzn.to/3l0tX6b), [7-Meter](https://amzn.to/3wWyiKi) Kabel). --> 
+Inzwischen gibt es sie auch von AMS Energy und mit EVSEDO-Branding bei Otto, Saturn, Mediamarkt und Amazon. Sie ist preisgünstig und bietet alles, was man braucht:
+* Fest verbundenes Ladekabel mit 4 oder 7 Meter Länge
+* Integrierte Bereitschaftshalterung für den Ladestecker
+* Bedienung über RFID-Karten oder WLAN
+* Integrierte Strom- und Leistungsmessung
+* Phasen einzeln schaltbar (von der Firmware noch nicht unterstützt)<!-- <sup>affiliate</sup> (mit [4-Meter](https://amzn.to/3l0tX6b), [7-Meter](https://amzn.to/3wWyiKi) Kabel). --> 
 
 # Warum eine alternative Firmware?
 Die ursprüngliche Firmware benötigt eine dauerhafte Internetverbindung, um mit einem zentralen OCPP-Server zu kommunizieren.
@@ -35,7 +40,7 @@ Die Version 2.0.11 der WARP-Firmware hat folgende Features:
 # Bekannte Probleme
 Da es sich um eine Beta-Version handelt, sind einige Funktionen noch nicht implementiert oder können zu seltsamen Effekten führen. Bekannt sind uns die folgenden Probleme:
 * Die Konfiguration wird nicht (korrekt) von der Vorgängerversion zur aktuellen Version übertragen.
-* Die Werte auf der Seite des Ladecontrollers unter Low-Level-Zustand sind zum großen Teil auf der Hardware nicht verfügbar bzw. noch nicht implementiert und daher 0.
+* Die Werte auf der Seite des Ladecontrollers unter _Low-Level-Zustand_ sind zum großen Teil auf der Hardware nicht verfügbar bzw. noch nicht implementiert und daher 0.
 * Ebenso die Messwerte unter Details beim Stromzähler.
 * Auch der Stromverbrauch seit dem letzten Zurücksetzen ist nicht korrekt (und der Reset funktioniert nicht.)
 * Im Ereignis-Log werden zum Teil unnötige technische Details angezeigt.
@@ -179,15 +184,18 @@ Die entsprechenden Funktionen sind bereits enthalten, wegen rechtlicher Unwägba
 Allerdings kann jeder die Firmware selbst kompilieren und zuvor das [GD-firmware-downloader.sh](https://github.com/warp-more-hardware/esp32-firmware/blob/master/software/GD-firmware-downloader.sh)-Script ausführen, um die GD-Firmware in der empfohlenen Version herunterzuladen.
 Wenn Sie vor dem Kompilieren die Umgebungvariable `export PLATFORMIO_BUILD_FLAGS='-DGD_FLASH'` setzen, wird die WARP-Firmware mit der Fähigkeit zum Flashen des GD gebaut.
 Den Flashvorgang selbst können Sie dann im Web-Interface auf der _Ladecontroller_-Seite unter _Low-Level-Zustand_ / _Aktionen_ / _Neu flashen_ anstoßen.
-**Es ist wichtig, die Box dabei nicht zu stören. Am besten solange der LED-Streifen grün flackert, nicht die Web Oberfläche benutzen.**
+**Es ist wichtig, die Box dabei nicht zu stören. Am besten solange der LED-Streifen grün flackert, nicht die Web Oberfläche benutzen!**
 
 # Der Weg zurück
 Sollten Sie zu der ursprünglichen ESP32-Firmware zurückkehren wollen, gehen Sie wie folgt vor:
 1. Verbinden Sie den USB-Seriell-Adapter wie oben beschrieben und GPIO0 mit GND, um den ESP32 beim nächsten Start in den Programmiermodus zu bringen.
 2. Löschen Sie den vorhandenen Inhalt: `esptool.py --chip esp32 erase_flash`
 3. Flashen Sie die gespeicherte Firmware: `esptool.py --chip esp32 --port COM3 write_flash -z --flash_size detect 0x0 ESP-backup-8MB.bin`
-4. Trennen Sie die Verbindung zwischen GPIO0 und GND und drücken Sie die Reset-Taste SW1 auf der Wallbox-Hauptplatine oder schalten Sie die Wallbox aus und wieder ein, um die ursprüngliche Firmware zu starten.
-
+4. Trennen Sie die Verbindung zwischen GPIO0 und GND und drücken Sie die Reset-Taste SW1 auf der Wallbox-Hauptplatine oder schalten Sie die Wallbox aus und wieder ein, um die ursprüngliche Firmware zu starten.<br>
 Anschließend müssen Sie die Wallbox mit der App wieder mit Ihrem Netzwerk verbinden.
 
+# Was es noch zu sagen gäbe
+Wir bedanken uns bei Tinkerforge für die freundliche Unterstützung und die Freigabe ihrer Firmware als Grundlage für dieses Projekt!
+
+Details zur Nutzung finden Sie unter [Dokumentation](https://github.com/warp-more-hardware/esp32-firmware/wiki/Dokumentation). Beachten Sie bitte den dortigen Hinweis.
 
