@@ -1,6 +1,6 @@
-<img src="https://avatars.githubusercontent.com/u/122211421?s=300&v=4" alt="WARP Wallbox" align="right"/>
+<img src="https://github.com/warp-more-hardware/esp32-firmware/raw/master/documentation/AC011K/img/warp-more-hardware-ac011k-logo.png" alt="WARP Wallbox" width="25%" align="right"/>
 
-Dieses Projekt ermöglicht es, die [Tinkerforge WARP-Firmware](https://github.com/Tinkerforge/esp32-firmware) als alternative Firmware für die [EN+ 11kW Smart Home Series Wallbox](https://www.en-plustech.com/smart-home-series-ce.html) (AC011K) zu verwenden.
+Dieses Projekt ermöglicht es, die [TinkerForge WARP-Firmware](https://github.com/Tinkerforge/esp32-firmware) als alternative Firmware für die [EN+ 11kW Smart Home Series Wallbox](https://www.en-plustech.com/smart-home-series-ce.html) (AC011K) zu verwenden.
 Diese Wallbox ist z.B. von Autoaid als _Intelligent Wallbox 11kW_ und von Entratek als _Power Dot Eco_ erhältlich.
 Inzwischen gibt es sie auch von AMS Energy und mit EVSEDO-Branding bei Otto, Saturn, Mediamarkt und Amazon. Sie ist preisgünstig und bietet alles, was man braucht:
 * Fest verbundenes Ladekabel mit 4 oder 7 Meter Länge
@@ -195,7 +195,7 @@ Sollten Sie zu der ursprünglichen ESP32-Firmware zurückkehren wollen, gehen Si
 Anschließend müssen Sie die Wallbox mit der App wieder mit Ihrem Netzwerk verbinden.
 
 # Was es noch zu sagen gäbe
-Wir bedanken uns bei Tinkerforge für die freundliche Unterstützung und die Freigabe ihrer Firmware als Grundlage für dieses Projekt!
+Wir bedanken uns bei TinkerForge für die freundliche Unterstützung und die Freigabe ihrer Firmware als Grundlage für dieses Projekt!
 
 Details zur Nutzung finden Sie unter [Dokumentation](https://github.com/warp-more-hardware/esp32-firmware/wiki/Dokumentation). Beachten Sie bitte den dortigen Hinweis.
 
