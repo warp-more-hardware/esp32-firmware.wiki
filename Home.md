@@ -78,16 +78,16 @@ Wenn eine Micro-SD-Karte eingesteckt ist, speichert die Original-Firmware darauf
 SD-Karten werden von dieser Firmware derzeit nicht unterstützt.
 Die CAN-Schnittstelle und die RS485-Schnittstelle werden von der Firmware derzeit nicht verwendet.
 
-# Betriebsarten der AC011K Wallbox
-<img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/AC011K jumper CN7 switch sw1 sw3.jpg" alt="Photo of the CN7 jumper and SW1 SW2" width="20%" align="right"/>
+# Betriebsarten der AC011K-Wallbox
+<img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/AC011K jumper CN7 switch sw1 sw3.jpg" alt="Photo of the CN7 jumper and SW1 SW3" width="20%" align="right"/>
 
 Die Wallbox kann auf zwei verschiedene Arten betrieben werden. Die Auswahl erfolgt mittels des Jumpers CN7.
 
 ## 1. Hardware Autostart
-Bei diesem Betriebsmodus hat der GD-Chip die alleinige Hoheit über die Ladevorgänge. Dies kann im Fall von Problemen mit der ESP32 Firmware (falls die Wallbox nicht öffentlich zugänglich ist) auch als Notanker dienen um dennoch Laden zu können.
+Bei diesem Betriebsmodus hat der GD-Chip die alleinige Hoheit über die Ladevorgänge. Das Laden beginnt unmittelbar nachdem das Ladekabel gesteckt ist. Dies kann im Fall von Problemen mit der ESP32-Firmware (falls die Wallbox nicht öffentlich zugänglich ist) auch als Notanker dienen, um dennoch laden zu können.
 
 ## 2. Gesteuert vom ESP32
-Dies ist der Modus der für den normalen Betrieb mit der _warp-more-hardware_ ESP32 Firmware gewählt werden muss.
+Dies ist der Modus, der für den normalen Betrieb mit der _warp-more-hardware_-ESP32-Firmware gewählt werden muss.
 
 Auf der Detailaufnahme rechts, im roten Kasten, ist die korrekte Stellung für diese Betriebsart zu sehen.
 
@@ -145,7 +145,7 @@ Auf neuere Versionen können Sie ab jetzt direkt via WiFi/OTA in der WARP-Firmwa
 
 Achten Sie darauf, dass Sie nur Versionen aus dem _warp-more-hardware_-Projekt verwenden.
 
-Falls die Wallbox einmal wegen Fehlkonfiguration nicht mehr korrekt funktionieren sollte, können Sie die gesamte Konfiguration auf den Auslieferungszustand zurücksetzen, indem Sie den Taster SW2 auf der Wallbox-Hauptplatine mehr als 10 Sekunden lang gedrückt halten.
+Falls die Wallbox einmal wegen Fehlkonfiguration nicht mehr korrekt funktionieren sollte, können Sie die gesamte Konfiguration auf den Auslieferungszustand zurücksetzen, indem Sie den Taster SW3 auf der Wallbox-Hauptplatine mehr als 10 Sekunden lang gedrückt halten.
 Die Bedienoberfläche ist dann wieder - wie direkt nach dem Flashen - über den Access Point erreichbar.
 
 # Unterstützte GD-Firmwares
