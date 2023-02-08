@@ -78,6 +78,19 @@ Wenn eine Micro-SD-Karte eingesteckt ist, speichert die Original-Firmware darauf
 SD-Karten werden von dieser Firmware derzeit nicht unterstützt.
 Die CAN-Schnittstelle und die RS485-Schnittstelle werden von der Firmware derzeit nicht verwendet.
 
+# Betriebsarten der AC011K Wallbox
+<img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/AC011K jumper CN7 switch sw1 sw3.jpg" alt="Photo of the CN7 jumper and SW1 SW2" width="20%" align="right"/>
+
+Die Wallbox kann auf zwei verschiedene Arten betrieben werden. Die Auswahl erfolgt mittels des Jumpers CN7.
+
+## 1. Hardware Autostart
+Bei diesem Betriebsmodus hat der GD-Chip die alleinige Hoheit über die Ladevorgänge. Dies kann im Fall von Problemen mit der ESP32 Firmware (falls die Wallbox nicht öffentlich zugänglich ist) auch als Notanker dienen um dennoch Laden zu können.
+
+## 2. Gesteuert vom ESP32
+Dies ist der Modus der für den normalen Betrieb mit der _warp-more-hardware_ ESP32 Firmware gewählt werden muss.
+
+Auf der Detailaufnahme rechts, im roten Kasten, ist die korrekte Stellung für diese Betriebsart zu sehen.
+
 # Safety first
 Beide Mikroprozessoren haben ihre eigene Firmware.
 Dieses Projekt ersetzt nur die ESP32-Firmware.
@@ -91,8 +104,10 @@ Das Arbeiten an der geöffneten Wallbox geschieht auf eigene Gefahr! Die Bauteil
 Sie können bei ausgeschalteter Wallbox die Aufsteckplatine mit der LED-Leiste und dem RFID-Kartenleser abziehen, um besser an die Steckverbinder zu kommen.
 Die Wallbox funktioniert auch bei abgezogener Platine.
 
+## Firmware backup
 Es ist immer eine gute Idee, zuerst die Original-Firmware auszulesen und als Datei zu speichern, um einen sicheren Weg zurück zu haben.
 
+### GD-Chip
 Beim GD-Chip ist das optional und nur nötig, wenn Sie auch diesen Chip flashen wollen.
 Dazu reicht ein günstiger ST-Link V2 Mini STM32 USB-Programmier-Stick in Verbindung mit dem [STM32 ST-LINK Utility](https://www.st.com/en/development-tools/stsw-link004.html).
 1. Verbinden Sie die Pins GND, SWCLK und SWDIO des Programmier-Sticks mit GND, JTCK bzw. JTMS auf der Wallbox-Hauptplatine.
@@ -100,6 +115,7 @@ Dazu reicht ein günstiger ST-Link V2 Mini STM32 USB-Programmier-Stick in Verbin
 3. Stellen Sie folgendes ein: Address 0x8000000, Size 0x80000, Data Width 32 bits.
 4. Wählen Sie "Connect to the target", lesen Sie den Inhalt aus und speichern Sie ihn als Datei.
 
+### ESP32
 Zum Auslesen und Programmieren des ESP32 benötigen Sie einen USB-Seriell-Adapter für 3,3-Volt-Signale wie den FTDI 232 Adapter und [esptool](https://github.com/espressif/esptool/releases).
 Es gibt massenweise Anleitungen dazu im Internet.
 Mit der Python-Kommandozeilenversion 3.1 von esptool können Sie wie folgt vorgehen:
