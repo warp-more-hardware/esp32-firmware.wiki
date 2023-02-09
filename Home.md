@@ -1,4 +1,4 @@
-<img src="https://github.com/warp-more-hardware/esp32-firmware/raw/master/documentation/AC011K/img/warp-more-hardware-ac011k-logo.png" alt="WARP Wallbox" width="25%" align="right"/>
+<img src="https://github.com/warp-more-hardware/esp32-firmware/raw/master/documentation/AC011K/img/warp-more-hardware-ac011k-logo.png" alt="WARP Wallbox" width="37%" align="right"/>
 
 Dieses Projekt ermöglicht es, die [TinkerForge WARP-Firmware](https://github.com/Tinkerforge/esp32-firmware) als alternative Firmware für die [EN+ 11kW Smart Home Series Wallbox](https://www.en-plustech.com/smart-home-series-ce.html) (AC011K) zu verwenden.
 Diese Wallbox ist z.B. von Autoaid als _Intelligent Wallbox 11kW_ und von Entratek als _Power Dot Eco_ erhältlich.
@@ -8,6 +8,7 @@ Inzwischen gibt es sie auch von AMS Energy und mit EVSEDO-Branding bei Otto, Sat
 * Bedienung über RFID-Karten oder WLAN
 * Integrierte Strom- und Leistungsmessung
 * Phasen einzeln schaltbar (von der Firmware noch nicht unterstützt)<!-- <sup>affiliate</sup> (mit [4-Meter](https://amzn.to/3l0tX6b), [7-Meter](https://amzn.to/3wWyiKi) Kabel). --> 
+* Das WARP branding gibt es leider nicht ;-)
 
 # Warum eine alternative Firmware?
 Die ursprüngliche Firmware benötigt eine dauerhafte Internetverbindung, um mit einem zentralen OCPP-Server zu kommunizieren.
