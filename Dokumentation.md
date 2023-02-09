@@ -5,12 +5,15 @@ Die WARP Charger und die Wallbox AC011K verwenden völlig unterschiedliche Hardw
 ## Unterschiede zur Original-WARP-Firmware
 
 Die TinkerForge-Hardware bietet mehr Steuermöglichkeiten und liefert mehr Informationen. Viele Einstellmöglichkeiten in der Benutzeroberfläche bleiben daher ohne Funktion und viele Felder zeigen feste Werte an, zum Beispiel:
+
 Ladecontroller (EVSE)
 * Einstellungen zu Tastern und konfigurierbaren Ein- und Ausgängen sind ohne Funktion.
 * Low-Level-Zustand zeigt feste Standardwerte an, GPIOs sind nicht nutzbar.
+
 Stromzähler
 * Details zeigt nur die Spannungen und Ströme in den ersten beiden Zeilen korrekt an. Die anderen Werte Stehen fest auf 0.
 * Modbus-Kommunikation ist nicht nutzbar.
+
 Die blaue LED ist nicht vorhanden.
 * Statusanzeige erfolgt durch den LED-Streifen der Wallbox wie bisher.
 
