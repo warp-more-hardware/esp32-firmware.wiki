@@ -1,21 +1,28 @@
-# AC011K Wallbox
+# Wallbox AC011K
 
-Die Dokumentation der AC011K Wallbox ist in einigen Teilen gleich der Dokumentation des original WARP Charger.
+Die WARP Charger und die Wallbox AC011K verwenden völlig unterschiedliche Hardware. Bei der Portierung haben wir einige Module der WARP-Firmware an die abweichende Hardware der Wallbox AC011K angepasst, vor allem die für den Ladecontroller und den Stromzähler. Dadurch ist die Bedienung im Wesentlichen so, wie in der Dokumentation der WARP Charger beschrieben.
 
-## Unterschiede werden hier beschrieben.
+## Unterschiede zur Original-WARP-Firmware
 
-Bezüglich weiterer Informationen verweisen wir (nach folgendem wichtigen Hinweis),
+Die TinkerForge-Hardware bietet mehr Steuermöglichkeiten und liefert mehr Informationen. Viele Einstellmöglichkeiten in der Benutzeroberfläche bleiben daher ohne Funktion und viele Felder zeigen feste Werte an, zum Beispiel:
+Ladecontroller (EVSE)
+* Einstellungen zu Tastern und konfigurierbaren Ein- und Ausgängen sind ohne Funktion.
+* Low-Level-Zustand zeigt feste Standardwerte an, GPIOs sind nicht nutzbar.
+Stromzähler
+* Details zeigt nur die Spannungen und Ströme in den ersten beiden Zeilen korrekt an. Die anderen Werte Stehen fest auf 0.
+* Modbus-Kommunikation ist nicht nutzbar.
+Die blaue LED ist nicht vorhanden.
+* Statusanzeige erfolgt durch den LED-Streifen der Wallbox wie bisher.
 
-```
-Falls sich dort Fehler oder Fragen ergeben,
-bitte sehr genau überlegen ob diese nicht lieber in diesem Projekt
-statt bei TinkerForge gemeldet bzw. gestellt werden sollten.
-```
+Bevor wir auf die Original-Dokumentation bezüglich weiterer Informationen verweisen, hier noch ein wichtiger Hinweis:
+>**TinkerForge leistet keinen Support für die Anpassungen in diesem Projekt. Bei Fragen, Wünschen oder Fehlern bitte sehr genau überlegen, ob diese besser in diesem Projekt statt bei TinkerForge gestellt bzw. gemeldet werden sollten.**
 
-auf die [dortige Dokumentation](https://www.warp-charger.com/warp2.html#documents).
+[Betriebsanleitung für die TinkerForge WARP2 Charger](https://www.warp-charger.com/warp2.html#documents) (Relevant sind Kapitel 4 bis 10)
 
-# Sonoff Dual R3
+[Issue Tracker für unsere Firmware](https://github.com/warp-more-hardware/esp32-firmware/issues)
 
-Auch für den Smart Switch gilt der Verweis auf die originale Dokumentation (siehe oben).
+# Smart Switch Sonoff Dual R3
 
-Allerdings natürlich mit der Einschränkung das hier wesentlich weniger Funktionalität verfügbar ist und daher auch weite Teile der Dokumentation nicht zutreffen.
+Die Firmware lässt sich auch für den Sonoff Dual R3 bauen. Sie können ihn dann beispielsweise im Lastmanagement für mehrere Wallboxen als zusätzliche virtuelle Wallbox einbinden, um bei Bedarf Strombegrenzungsanforderungen durch den Energieversorger umzusetzen.
+
+Auch für den Smart Switch gilt der Verweis auf die originale Dokumentation (siehe oben), allerdings natürlich mit der Einschränkung, dass hier wesentlich weniger Funktionalität verfügbar ist (z.B. Ladecontroller, Stromzähler, NFC) und daher auch weite Teile der Dokumentation nicht relevant sind.
