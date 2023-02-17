@@ -2,12 +2,12 @@
 
 Dieses Projekt ermöglicht es, die [TinkerForge WARP-Firmware](https://github.com/Tinkerforge/esp32-firmware) als alternative Firmware für die [EN+ 11kW Smart Home Series Wallbox](https://www.en-plustech.com/smart-home-series-ce.html) (AC011K) zu verwenden.
 Diese Wallbox ist z.B. von Autoaid als _Intelligent Wallbox 11kW_ und von Entratek als _Power Dot Eco_ erhältlich.
-Inzwischen gibt es sie auch von AMS Energy und mit EVSEDO-Branding bei Otto, Saturn, Mediamarkt und Amazon. Sie ist preisgünstig und bietet alles, was man braucht:
+Inzwischen gibt es sie auch von AMS Energy und mit EVSEDO-Branding bei Otto, Saturn, Mediamarkt und Amazon<!-- <sup>affiliate</sup> (mit [4-Meter](https://amzn.to/3l0tX6b), [7-Meter](https://amzn.to/3wWyiKi) Kabel). -->. Sie ist preisgünstig und bietet alles, was man braucht:
 * Fest verbundenes Ladekabel mit 4 oder 7 Meter Länge
 * Integrierte Bereitschaftshalterung für den Ladestecker
 * Bedienung über RFID-Karten oder WLAN
 * Integrierte Strom- und Leistungsmessung
-* Phasen einzeln schaltbar (von der Firmware noch nicht unterstützt)<!-- <sup>affiliate</sup> (mit [4-Meter](https://amzn.to/3l0tX6b), [7-Meter](https://amzn.to/3wWyiKi) Kabel). --> 
+<!-- * Phasen einzeln schaltbar (von der Firmware noch nicht unterstützt) -->
 * Das WARP branding gibt es leider nicht ;-)
 
 # Warum eine alternative Firmware?
@@ -93,7 +93,7 @@ Die Wallbox kann auf zwei verschiedene Arten betrieben werden. Die Auswahl erfol
 Bei diesem Betriebsmodus hat der GD-Chip die alleinige Hoheit über die Ladevorgänge. Das Laden beginnt unmittelbar nachdem das Ladekabel gesteckt ist. Dies kann im Fall von Problemen mit der ESP32-Firmware (falls die Wallbox nicht öffentlich zugänglich ist) auch als Notanker dienen, um dennoch laden zu können.
 
 ## 2. Gesteuert vom ESP32
-Dies ist der Modus, der für den normalen Betrieb mit der _warp-more-hardware_-ESP32-Firmware gewählt werden muss.
+Dies ist der Modus, der für den normalen Betrieb mit der _warp-more-hardware_-ESP32-Firmware gewählt werden **muss**.
 
 Auf der Detailaufnahme rechts, im roten Kasten, ist die korrekte Stellung für diese Betriebsart zu sehen.
 
@@ -115,10 +115,11 @@ Es ist immer eine gute Idee, zuerst die Original-Firmware auszulesen und als Dat
 
 ### GD-Chip
 Beim GD-Chip ist das optional und nur nötig, wenn Sie auch diesen Chip flashen wollen.
-Dazu reicht ein günstiger ST-Link V2 Mini STM32 USB-Programmier-Stick in Verbindung mit dem [STM32 ST-LINK Utility](https://www.st.com/en/development-tools/stsw-link004.html).
+Dazu reicht ein günstiger ST-Link V2 Mini STM32 USB-Programmier-Stick in Verbindung mit dem [STM32 ST-LINK Utility](https://www.st.com/en/development-tools/stsw-link004.html). Unter Linux oder Mac OS X kann [openocd](https://openocd.org/) verwendet werden.
 1. Verbinden Sie die Pins GND, SWCLK und SWDIO des Programmier-Sticks mit GND, JTCK bzw. JTMS auf der Wallbox-Hauptplatine.
 2. Verbinden Sie den Programmier-Stick mit dem PC, schalten Sie die Wallbox ein und starten Sie auf dem PC das STM32 ST-LINK Utility.
-3. Stellen Sie folgendes ein: Address 0x8000000, Size 0x80000, Data Width 32 bits.
+3. Stellen Sie folgendes ein: Address 0x8000000, Size 0x80000, Data Width 32 bits.  
+Linux/OS X: `openocd --file interface/stlink.cfg --file target/stm32f1x.cfg -c "init" -c "reset init" -c "flash read_bank 0 GD-flash.bin 0 0x40000" -c "exit"`
 4. Wählen Sie "Connect to the target", lesen Sie den Inhalt aus und speichern Sie ihn als Datei.
 
 ### ESP32
@@ -158,20 +159,20 @@ Die Bedienoberfläche ist dann wieder - wie direkt nach dem Flashen - über den 
 Je nachdem, wann und wo Sie Ihre Wallbox gekauft haben, kann auch der GD-Chip unterschiedliche Firmware-Versionen enthalten.
 Getestet haben wir 
 * 1.0.1435
-* 1.1.212
+* 1.1.212 (nicht mehr unterstützt)
 * 1.1.258
 * 1.1.538
 * 1.1.805
 * 1.1.812
-* 1.2.460 (1A-Schritte beim Einstellen der Ladestromstärke, RFID-Unterstützung)
+* 1.2.460 (einzige gut getestete Version -- 1A-Schritte beim Einstellen der Ladestromstärke, RFID-Unterstützung)
 
 Intensiv getestet haben wir nur mit der GD-Firmware-Version 1.2.460.
 Auch wenn wir bei unseren Tests keine wesentlichen Funktionsunterschiede zu den anderen Versionen bemerkt haben, empfehlen wir die Version 1.2.460.  
-Von Version 1.1.212 möchten wir eher abraten. 
+Von Version 1.1.212 raten wir ab.
 Hier funktioniert der RFID-Kartenleser nicht.
 Außerdem ist die maximale Stromstärke zwar in Schritten von 1 Ampere einstellbar, in der Praxis werden aber nur 8, 10, 13 und 16 Ampere genutzt.
 
-Umschalten von drei Phasen auf eine Phase ist mit dieser Firmware nicht möglich.
+<!-- Umschalten von drei Phasen auf eine Phase ist mit dieser Firmware nicht möglich. -->
 
 Wir sind zuversichtlich, dass unsere alternative ESP32-Firmware auch mit anderen GD-Firmware-Versionen funktioniert.
 Der dritte Teil der Versionsnummer wird in der Web Oberfläche auf der Seite des Ladecontrollers unter "Hardware-Version des Ladecontrollers" angezeigt.
@@ -179,7 +180,7 @@ Alternativ können Sie die Version auch im Ereignis-Log, das Sie in der WARP-Obe
 Suchen Sie kurz nach dem Einschalten nach `fw:`.
 Sollte Ihre Wallbox eine noch nicht getestete Version haben, wären wir über Feedback mit Angabe der Versionsnummer dankbar.
 
-Bei Bedarf könnte unsere ESP32-Firmware den GD-Chip sogar direkt mit einer unterstützten Version flashen.
+Bei Bedarf kann unsere ESP32-Firmware den GD-Chip direkt mit einer unterstützten Version flashen.
 Die entsprechenden Funktionen sind bereits enthalten, wegen rechtlicher Unwägbarkeiten liefern wir aber die nötigen Firmware-Daten nicht mit.
 
 Allerdings kann jeder die Firmware selbst kompilieren (siehe [software/README.md](https://github.com/warp-more-hardware/esp32-firmware/blob/master/software/README.md)) und zuvor das [GD-firmware-downloader.sh](https://github.com/warp-more-hardware/esp32-firmware/blob/master/software/GD-firmware-downloader.sh)-Script ausführen, um die GD-Firmware in der empfohlenen Version herunterzuladen.
@@ -195,8 +196,9 @@ Sollten Sie zu der ursprünglichen ESP32-Firmware zurückkehren wollen, gehen Si
 4. Trennen Sie die Verbindung zwischen GPIO0 und GND und drücken Sie die Reset-Taste SW1 auf der Wallbox-Hauptplatine oder schalten Sie die Wallbox aus und wieder ein, um die ursprüngliche Firmware zu starten.<br>
 Anschließend müssen Sie die Wallbox mit der App wieder mit Ihrem Netzwerk verbinden.
 
-# Was es noch zu sagen gäbe
+# Dank an TinkerForge!
 Wir bedanken uns bei TinkerForge für die freundliche Unterstützung und die Freigabe ihrer Firmware als Grundlage für dieses Projekt!
 
-Details zur Nutzung finden Sie unter [Dokumentation](https://github.com/warp-more-hardware/esp32-firmware/wiki/Dokumentation). Beachten Sie bitte den dortigen Hinweis.
+Details zur Nutzung finden Sie unter [Dokumentation](https://github.com/warp-more-hardware/esp32-firmware/wiki/Dokumentation).  
+Beachten Sie bitte unbedingt den dortigen Hinweis Fehler mit unserer Version auch bei uns zu melden.
 
