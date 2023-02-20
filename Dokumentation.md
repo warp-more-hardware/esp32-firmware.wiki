@@ -19,8 +19,12 @@ Die anderen Werte stehen fest auf 0.
 * Die blaue LED ist nicht vorhanden. Die Statusanzeige erfolgt durch den LED-Streifen der Wallbox wie bisher. Wir verweisen dazu auf die originale Dokumentation der AC011K Hardware.
 
 Bevor wir auf die Original-Dokumentation für den TinkerForge WARP2 Charger bezüglich weiterer Informationen verweisen, hier noch ein wichtiger Hinweis:
-> :warning:<br>
-**TinkerForge leistet keinen Support für die Anpassungen in diesem Projekt. Bei Fragen, Wünschen oder Fehlern bitte sehr genau überlegen, ob diese besser in diesem Projekt statt bei TinkerForge gestellt bzw. gemeldet werden sollten.**
+> :warning:<br />
+**TinkerForge kann und soll keinen Support für die Anpassungen in diesem Projekt leisten.  
+Bei Fragen, Wünschen oder Fehlern bitte sehr genau überlegen, ob diese besser in diesem Projekt statt bei TinkerForge gestellt bzw. gemeldet werden sollten.**  
+:warning:<br />
+Es gibt natürlich dennoch viele Übereinstimmungen bzw. Überschneidungen und viele der im TinkerForge Forum [TinkerUnity / WARP Charger](https://www.tinkerunity.org/forum/13-warp-charger/) besprochenen Fragestellungen und Antworten bezüglich der Software sind auch auf dieses Projekt übertragbar. Es ist also sicher sinnvoll dort nachzuschauen ob auf die eigenen Fragen nicht dort auch schon Antworten zu finden sind. 
+**Aber wie gesagt, bitte missbraucht das dortige Forum nicht für Support bezüglich des warp-more-hardware Projektes.**
 
 * [Betriebsanleitung für die TinkerForge WARP2 Charger](https://www.warp-charger.com/warp2.html#documents) (Relevant sind Kapitel 4 bis 10)
 * [Issue Tracker für unsere Firmware](https://github.com/warp-more-hardware/esp32-firmware/issues)
@@ -50,14 +54,14 @@ Wenn nach insgesamt 25 Sekunden nach dem Start immer noch der Mikroschalter SW3 
   
 ### SW3 Mikroschalter Reset Tabelle
 
-| Sekunden seit Einschalten / boot |                                 LED Anzeige                            |                                       Aktion                                       |
-|:--------------------------------:|:-----------------------------------------------------------------------|:-----------------------------------------------------------------------------------|
-|              0 - 10              | :green_square:                                                         | normaler Start                                                                     |
-|              10 - 15             | :green_square::zap::green_square:                                      | Zurücksetzen der Netzwerkkonfiguration und Abschalten des Login der Web Oberfläche |
-|              15 - 20             | :green_square::zap::green_square: <br /> :red_square::zap::red_square: | Gesamte Konfiguration zurücksetzen, die Ladehistorie aber erhalten                 |
-|              20 - 25             | :red_square::zap::red_square:                                          | Auf unkonfigurierten Zustand zurücksetzen                                          |
-|                                  |                                                                        |                                                                                    |
-|              später              | :red_square:                                                           | Neustart nach 10 Sekunden                                                          |
+|   Loslassen der Taste nach   |  LED-Anzeige                                                           | Aktion                                                                             |
+|:----------------------------:|:-----------------------------------------------------------------------|:-----------------------------------------------------------------------------------|
+|    0 - 10 Sekunden           | :green_square:                                                         | Keine Änderung, normaler Betrieb                                                   |
+|   10 - 15 Sekunden           | :green_square::zap::green_square:                                      | Zurücksetzen der Netzwerkkonfiguration und Abschalten des Login der Web-Oberfläche |
+|   15 - 20 Sekunden           | :green_square::zap::green_square: <br /> :red_square::zap::red_square: | Gesamte Konfiguration zurücksetzen, die Ladehistorie aber erhalten                 |
+|   20 - 25 Sekunden           | :red_square::zap::red_square:                                          | Auf unkonfigurierten Zustand zurücksetzen                                          |
+|                              |                                                                        |                                                                                    |
+|       später                 | :red_square:                                                           | Neustart nach 10 Sekunden                                                          |
 
 
 
