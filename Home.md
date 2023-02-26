@@ -20,7 +20,7 @@ Die Wallbox kann sich mit Ihrem WiFi-Heimnetzwerk verbinden oder als Access Poin
 Die Überwachung und Steuerung des Ladevorgangs ist auch über universelle APIs möglich.
 Damit lässt sich beispielsweise relativ einfach eine Solar-Überschussladung realisieren.
 
-<img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/warp-more-hardware-ac011k-web-ui-status-page.png" alt="screenshot of the warp web ui" width="50%" align="right"/>
+[<img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/warp-more-hardware-ac011k-web-ui-status-page.png" alt="screenshot of the warp web ui" width="50%" align="right"/>](https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/warp-more-hardware-ac011k-web-ui-status-page.png)
 
 Die Version 2.0.11 der WARP-Firmware hat folgende Features:
 * Bedienung, Konfiguration und Monitoring über eigene Web-Oberfläche
@@ -77,7 +77,9 @@ Zusätzlich gibt es eine **Aufsteckplatine** mit folgenden Funktionen:
 * RFID-Kartenleser
 * LED-Statusanzeige
 <br />
-<img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/AC011K_Wallbox_Schaltplan.png" alt="Schaltplan"/>
+
+[<img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/AC011K_Wallbox_Schaltplan.png" alt="Schaltplan"/>](https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/AC011K_Wallbox_Schaltplan.png)
+
 <br />
 Der GD-Chip kommuniziert mit dem ESP32 und der Aufsteckplatine über getrennte serielle UART-Verbindungen.
 Wenn eine Micro-SD-Karte eingesteckt ist, speichert die Original-Firmware darauf Log-Files.
