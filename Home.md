@@ -1,14 +1,13 @@
 <img src="https://github.com/warp-more-hardware/esp32-firmware/raw/master/documentation/AC011K/img/warp-more-hardware-ac011k-logo.png" alt="WARP Wallbox" width="37%" align="right"/>
 
-Dieses Projekt ermöglicht es, die [TinkerForge WARP-Firmware](https://github.com/Tinkerforge/esp32-firmware) als alternative Firmware für die [EN+ 11kW Smart Home Series Wallbox](https://www.en-plustech.com/smart-home-series-ce.html) (AC011K) zu verwenden.
+Dieses Projekt ermöglicht es, die [Tinkerforge WARP-Firmware](https://github.com/Tinkerforge/esp32-firmware) als alternative Firmware für die [EN+ 11kW Smart Home Series Wallbox](https://www.en-plustech.com/smart-home-series-ce.html) (AC011K) zu verwenden.
 Diese Wallbox ist z.B. von Autoaid als _Intelligent Wallbox 11kW_ und von Entratek als _Power Dot Eco_ erhältlich.
-Inzwischen gibt es sie auch von AMS Energy und mit EVSEDO-Branding bei Otto, Saturn, Mediamarkt und Amazon<!-- <sup>affiliate</sup> (mit [4-Meter](https://amzn.to/3l0tX6b), [7-Meter](https://amzn.to/3wWyiKi) Kabel). -->. Sie ist preisgünstig und bietet alles, was man braucht:
+Inzwischen gibt es sie auch von AMS Energy und mit EVSEDO-Branding bei Otto, Saturn, Mediamarkt und Amazon<!-- <sup>affiliate</sup> (mit [4-Meter](https://amzn.to/3l0tX6b), [7-Meter](https://amzn.to/3wWyiKi) Kabel). -->. (Das WARP-Branding gibt es leider nicht. :blush:) Sie ist preisgünstig und bietet alles, was man braucht:
 * Fest verbundenes Ladekabel mit 4 oder 7 Meter Länge
 * Integrierte Bereitschaftshalterung für den Ladestecker
 * Bedienung über RFID-Karten oder WLAN
 * Integrierte Strom- und Leistungsmessung
 <!-- * Phasen einzeln schaltbar (von der Firmware noch nicht unterstützt) -->
-* Das WARP branding gibt es leider nicht ;-)
 
 # Warum eine alternative Firmware?
 Die ursprüngliche Firmware benötigt eine dauerhafte Internetverbindung, um mit einem zentralen OCPP-Server zu kommunizieren.
@@ -35,16 +34,17 @@ Die Version 2.0.11 der WARP-Firmware hat folgende Features:
 * RFID-Ladestart und -stop (inkl. Verbrauchszuweisung im Ladetracker)
 * Lastmanagement (zur Verteilung des maximal verwendbaren Ladestroms bei bis zu 10 Wallboxen)
 * MQTT-Unterstützung für externe Steuerung und Monitoring
-* HTTP-API verfügbar
+* HTTP-[API](https://github.com/warp-more-hardware/esp32-firmware/wiki/MQTT--und-HTTP-API) verfügbar
 * Real Time Clock und Network Time Protocol für korrekte Zeitstempel im Ladetracker sowie im Log 
 
 # Bekannte Probleme
 Da es sich um eine Beta-Version handelt, sind einige Funktionen noch nicht implementiert oder können zu seltsamen Effekten führen. Bekannt sind uns die folgenden Probleme:
-* Die Konfiguration wird nicht (korrekt) von der Vorgängerversion zur aktuellen Version übertragen.
+* Die Konfiguration wird nicht (korrekt) von der Vorgängerversion 1.0 zur aktuellen Version übertragen.
 * Die Werte auf der Seite des Ladecontrollers unter _Low-Level-Zustand_ sind zum großen Teil auf der Hardware nicht verfügbar bzw. noch nicht implementiert und daher 0.
 * Ebenso die Messwerte unter Details beim Stromzähler.
 * Auch der Stromverbrauch seit dem letzten Zurücksetzen ist nicht korrekt (und der Reset funktioniert nicht.)
 * Im Ereignis-Log werden zum Teil unnötige technische Details angezeigt.
+* Um den Access Point zu deaktivieren oder als Fallback zu nutzen, ist zuvor eine Passphrase einzugeben und zu speichern.
 * DNS funktioniert nur, wenn Access Point und Ihr Heim-WiFi in verschiedenen IP-Bereichen liegen (z.B. 10.0.x.x und 192.168.x.x). Verwenden Sie im Zweifel IP-Adressen.
 
 Weitere Probleme sind im [Issue Tracker](https://github.com/warp-more-hardware/esp32-firmware/issues) festgehalten.
@@ -104,7 +104,7 @@ Alle für die elektrische Sicherheit relevanten Funktionen, für die der GD-Chip
 
 # Vorsicht ist die Mutter der Porzellankiste
 Zunächst ein unvermeidlicher Hinweis:
->Wir übernehmen keine Verantwortung für Probleme, die beim Austausch der Firmware entstehen.
+> :warning:<br />Wir übernehmen keine Verantwortung für Probleme, die beim Austausch der Firmware entstehen.
 Das Arbeiten an der geöffneten Wallbox geschieht auf eigene Gefahr! Die Bauteile im linken und unteren Bereich führen Netzspannung! Nicht berühren - Lebensgefahr! Falsch hergestellte Verbindungen können die Wallbox oder Ihren Computer beschädigen.
 
 Sie können bei ausgeschalteter Wallbox die Aufsteckplatine mit der LED-Leiste und dem RFID-Kartenleser abziehen, um besser an die Steckverbinder zu kommen.
@@ -196,9 +196,9 @@ Sollten Sie zu der ursprünglichen ESP32-Firmware zurückkehren wollen, gehen Si
 4. Trennen Sie die Verbindung zwischen GPIO0 und GND und drücken Sie die Reset-Taste SW1 auf der Wallbox-Hauptplatine oder schalten Sie die Wallbox aus und wieder ein, um die ursprüngliche Firmware zu starten.<br>
 Anschließend müssen Sie die Wallbox mit der App wieder mit Ihrem Netzwerk verbinden.
 
-# Dank an TinkerForge!
-Wir bedanken uns bei TinkerForge für die freundliche Unterstützung und die Freigabe ihrer Firmware als Grundlage für dieses Projekt!
+# Dank an Tinkerforge!
+Wir bedanken uns bei Tinkerforge für die freundliche Unterstützung und die Freigabe ihrer Firmware als Grundlage für dieses Projekt!
 
 Details zur Nutzung finden Sie unter [Dokumentation](https://github.com/warp-more-hardware/esp32-firmware/wiki/Dokumentation).  
-Beachten Sie bitte unbedingt den dortigen Hinweis Fehler mit unserer Version auch bei uns zu melden.
+Beachten Sie bitte unbedingt den dortigen Hinweis, Probleme mit unserer Version auch bei uns zu melden.
 
