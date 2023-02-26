@@ -2,7 +2,7 @@
 
 Dieses Projekt ermöglicht es, die [Tinkerforge WARP-Firmware](https://github.com/Tinkerforge/esp32-firmware) als alternative Firmware für die [EN+ 11kW Smart Home Series Wallbox](https://www.en-plustech.com/smart-home-series-ce.html) (AC011K) zu verwenden.
 Diese Wallbox ist z.B. von Autoaid als _Intelligent Wallbox 11kW_ und von Entratek als _Power Dot Eco_ erhältlich.
-Inzwischen gibt es sie auch von AMS Energy und mit EVSEDO-Branding bei Otto, Saturn, Mediamarkt und Amazon<!-- <sup>affiliate</sup> (mit [4-Meter](https://amzn.to/3l0tX6b), [7-Meter](https://amzn.to/3wWyiKi) Kabel). -->. (Das WARP-Branding gibt es leider nicht. :blush:) Sie ist preisgünstig und bietet alles, was man braucht:
+Inzwischen gibt es sie auch von AMS Energy und mit EVSEDO-Branding bei Otto, Saturn, Mediamarkt und Amazon<!-- <sup>affiliate</sup> (mit [4-Meter](https://amzn.to/3l0tX6b), [7-Meter](https://amzn.to/3wWyiKi) Kabel). -->. (Das WARP-Branding gibt es leider nicht. :blush:) Die Wallbox ist preisgünstig und bietet alles, was man braucht:
 * Fest verbundenes Ladekabel mit 4 oder 7 Meter Länge
 * Integrierte Bereitschaftshalterung für den Ladestecker
 * Bedienung über RFID-Karten oder WLAN
@@ -20,7 +20,7 @@ Die Wallbox kann sich mit Ihrem WiFi-Heimnetzwerk verbinden oder als Access Poin
 Die Überwachung und Steuerung des Ladevorgangs ist auch über universelle APIs möglich.
 Damit lässt sich beispielsweise relativ einfach eine Solar-Überschussladung realisieren.
 
-[<img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/warp-more-hardware-ac011k-web-ui-status-page.png" alt="screenshot of the warp web ui" width="50%" align="right"/>](https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/warp-more-hardware-ac011k-web-ui-status-page.png)
+[<img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/warp-more-hardware-ac011k-web-ui-status-page.png" alt="screenshot of the warp web ui" width="50%" align="right"/>](https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/warp-more-hardware-ac011k-web-ui-status-page.png?raw=true)
 
 Die Version 2.0.11 der WARP-Firmware hat folgende Features:
 * Bedienung, Konfiguration und Monitoring über eigene Web-Oberfläche
@@ -78,7 +78,7 @@ Zusätzlich gibt es eine **Aufsteckplatine** mit folgenden Funktionen:
 * LED-Statusanzeige
 <br />
 
-[<img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/AC011K_Wallbox_Schaltplan.png" alt="Schaltplan"/>](https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/AC011K_Wallbox_Schaltplan.png)
+[<img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/AC011K_Wallbox_Schaltplan.png" alt="Schaltplan"/>](https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/AC011K_Wallbox_Schaltplan.png?raw=true)
 
 <br />
 Der GD-Chip kommuniziert mit dem ESP32 und der Aufsteckplatine über getrennte serielle UART-Verbindungen.
@@ -133,7 +133,7 @@ Achten Sie darauf, dass TxD mit RXD0 und RxD mit TXD0 verbunden ist und dass der
 2. Verbinden Sie GPIO0 mit GND, um den ESP32 beim nächsten Start in den Programmiermodus zu versetzen.
 3. Schließen Sie den Adapter per USB an Ihren PC an und schalten Sie die Wallbox ein.
 4. Öffnen Sie die Eingabeaufforderung und führen Sie folgenden Befehl aus: `esptool.py --baud 460800 --port COM3 read_flash 0x0 0x800000 ESP-backup-8MB.bin`
-> Wenn esptool keine Verbindung herstellen kann, überprüfen Sie die Nummer des USB-Ports und drücken Sie die Reset-Taste SW1 auf der Wallbox-Hauptplatine.
+> :information_source:<br />Wenn esptool keine Verbindung herstellen kann, überprüfen Sie die Nummer des USB-Ports und drücken Sie die Reset-Taste SW1 auf der Wallbox-Hauptplatine.
 Der Flash-Inhalt sollte in einer Datei namens ESP-backup-8MB.bin gespeichert werden.
 
 # Flashen der alternativen Firmware
