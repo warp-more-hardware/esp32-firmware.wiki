@@ -87,7 +87,7 @@ SD-Karten werden von dieser Firmware derzeit nicht unterstützt.
 Die CAN-Schnittstelle und die RS485-Schnittstelle werden von der Firmware derzeit nicht verwendet.
 
 # Betriebsarten der AC011K-Wallbox
-<img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/AC011K jumper CN7 switch sw1 sw3.jpg" alt="Photo of the CN7 jumper and SW1 SW3" width="20%" align="right"/>
+[<img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/AC011K%20jumper%20CN7%20switch%20sw1%20sw3.jpg" alt="Photo of the CN7 jumper and SW1 SW3" width="20%" align="right"/>](https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/AC011K%20jumper%20CN7%20switch%20sw1%20sw3.jpg?raw=true)
 
 Die Wallbox kann auf zwei verschiedene Arten betrieben werden. Die Auswahl erfolgt mittels des Jumpers CN7.
 
