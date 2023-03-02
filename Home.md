@@ -2,7 +2,7 @@
 
 Dieses Projekt ermöglicht es, die [Tinkerforge WARP-Firmware](https://github.com/Tinkerforge/esp32-firmware) als alternative Firmware für die [EN+ 11kW Smart Home Series Wallbox](https://www.en-plustech.com/smart-home-series-ce.html) (AC011K) zu verwenden.
 Diese Wallbox ist z.B. von Autoaid als _Intelligent Wallbox 11kW_ und von Entratek als _Power Dot Eco_ erhältlich.
-Inzwischen gibt es sie auch von AMS Energy und mit EVSEDO-Branding bei Otto, Saturn, Mediamarkt und Amazon<!-- <sup>affiliate</sup> (mit [4-Meter](https://amzn.to/3l0tX6b), [7-Meter](https://amzn.to/3wWyiKi) Kabel). -->. (Das WARP-Branding gibt es leider nicht. :blush:) Die Wallbox ist preisgünstig und bietet alles, was man braucht:
+Inzwischen gibt es sie auch von AMS Energy und mit EVSEDO-Branding bei Otto, Saturn, Mediamarkt und Amazon<!-- <sup>affiliate</sup> (mit [4-Meter](https://amzn.to/3l0tX6b), [7-Meter](https://amzn.to/3wWyiKi) Kabel). -->. (Das WARP-Branding gibt es leider nicht.&nbsp;:blush:) Die Wallbox ist preisgünstig und bietet alles, was man braucht:
 * Fest verbundenes Ladekabel mit 4 oder 7 Meter Länge
 * Integrierte Bereitschaftshalterung für den Ladestecker
 * Bedienung über RFID-Karten oder WLAN
