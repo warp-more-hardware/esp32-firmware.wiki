@@ -1,6 +1,8 @@
 <img src="https://github.com/warp-more-hardware/esp32-firmware/raw/master/documentation/AC011K/img/warp-more-hardware-ac011k-logo.png" alt="WARP Wallbox" width="37%" align="right"/>
 
+<!--
 ## **Achtung, die Dokumentation ist der Realität des Softwarestandes etwas voraus. Bisher ist die Firmware V2.0.11 des warp-more-hardware Projekts noch nicht veröffentlicht.**
+-->
 
 Dieses Projekt ermöglicht es, die [Tinkerforge WARP-Firmware](https://github.com/Tinkerforge/esp32-firmware) als alternative Firmware für die [EN+ 11kW Smart Home Series Wallbox](https://www.en-plustech.com/smart-home-series-ce.html) (AC011K) zu verwenden.
 Diese Wallbox ist z.B. von Autoaid als _Intelligent Wallbox 11kW_ und von Entratek als _Power Dot Eco_ erhältlich.
@@ -131,7 +133,7 @@ Linux/OS X: `openocd --file interface/stlink.cfg --file target/stm32f1x.cfg -c "
 
 Alternativ kann ggf. die jeweilige GD-Firmware auch direkt beim Hersteller heruntergeladen werden. Diese Möglichkeit kann aber vom Hersteller jederzeit unterbunden werden. Wenn man diesen Weg wählt, sollte man das daher nicht auf später verschieben.
 
-Die jeweilige Version findet sich bei EN+ unter folgender Addresse https://ocpp.dev.en-plus.cn/Charge/img/file/getUpgradeFileForMesh/AC011K-AE-25_V1.2.460.hex nach Anpassung der entsprechenden Versionsnummer.
+Die jeweilige Version findet sich bei EN+ unter folgender Addresse ht<span>tps://ocpp.dev.en-plus.cn/Charge/img/file/getUpgradeFileForMesh/AC011K-AE-25_V1.2.460.hex nach Anpassung der entsprechenden Versionsnummer.
 
 ### ESP32
 Zum Auslesen und Programmieren des ESP32 benötigen Sie einen USB-Seriell-Adapter für 3,3-Volt-Signale wie den FTDI&nbsp;232 Adapter und [esptool](https://github.com/espressif/esptool/releases).
@@ -151,8 +153,8 @@ Der Flash-Inhalt sollte in einer Datei namens ESP-backup-8MB.bin gespeichert wer
 > Daher sollten Sie die Wallbox **unbedingt** vor dem Wechsel auf ihren Werkszustand zurücksetzen.
 
 1. Um die WARP-Firmware zu flashen, lassen Sie nach dem Auslesen des ESP32 die Verbindung bestehen und löschen zunächst den Flash-Inhalt: `esptool.py --chip esp32 erase_flash`
-2. Dann laden Sie die neueste ESP32-Firmware ([warpAC011K_firmware_2_0_12_merged.bin](https://github.com/warp-more-hardware/esp32-firmware/releases/download/warpAC011K_firmware.2.0.12/warpAC011K_firmware_2_0_12_merged.bin)) herunter und flashen Sie diese: 
-`esptool.py --chip esp32 --port COM3 write_flash -z --flash_size detect 0x1000 warpAC011K_firmware_2_0_12_merged.bin`
+2. Dann laden Sie die neueste ESP32-Firmware ([warpAC011K_firmware_2_0_12_64033399_merged.bin](https://github.com/warp-more-hardware/esp32-firmware/releases/download/warpAC011K-2.0.12/warpAC011K_firmware_2_0_12_64033399_merged.bin)) herunter und flashen Sie diese: 
+`esptool.py --chip esp32 --port COM3 write_flash -z --flash_size detect 0x1000 warpAC011K_firmware_2_0_12_64033399_merged.bin`
 3. Trennen Sie die Verbindung zwischen GPIO0 und GND und drücken Sie die Reset-Taste SW1 auf der Wallbox-Hauptplatine oder schalten Sie die Wallbox aus und wieder ein, um die alternative Firmware zu starten.
 4. In der WLAN-Liste Ihres Computers oder Mobiltelefons sollte nach kurzer Zeit der Access Point Ihrer Wallbox als neues WiFi-Netzwerk **AC011K-12345678901234** erscheinen. Die Ziffernfolge entspricht dabei der Seriennummer Ihrer Wallbox. Verbinden Sie sich mit diesem neuen Netzwerk und öffnen Sie http://10.0.0.1 in einem Webbrowser zum Testen oder Konfigurieren der Einstellungen. Die Konfiguration der WLAN-Verbindung finden Sie im Menü unter _Netzwerk_.
 
