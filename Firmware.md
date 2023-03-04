@@ -8,6 +8,10 @@ Die jeweils neueste Firmware findet sich auf der [Projekt Release Seite](https:/
 
 
 # Unterstützte GD-Firmwares
+> :warning:<br />Wir übernehmen keine Verantwortung für Probleme, die beim Austausch der Firmware entstehen.
+
+Bezüglich des Backup **bevor** eine neue Firmware geflasht wird, bitte bei [GD-Firmware backup](https://github.com/warp-more-hardware/esp32-firmware/wiki#firmware-backup) nachsehen.
+
 Auch für den GD-Chip gibt es natürlich unterschiedliche Firmware-Versionen.  
 Getestet haben wir 
 * 1.0.1435
