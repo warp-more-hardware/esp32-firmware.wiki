@@ -119,15 +119,21 @@ Es ist immer eine gute Idee, zuerst die Original-Firmware auszulesen und als Dat
 
 ### GD-Chip
 Beim GD-Chip ist das optional und nur nötig, wenn Sie auch diesen Chip flashen wollen.
-Dazu reicht ein günstiger ST-Link V2 Mini STM32 USB-Programmier-Stick in Verbindung mit dem [STM32 ST-LINK Utility](https://www.st.com/en/development-tools/stsw-link004.html). Unter Linux oder Mac OS X kann [openocd](https://openocd.org/) verwendet werden.
+
+Der aufwendigere, dafür aber immer mögliche Weg ist im Folgenden beschrieben.
+Es reicht ein günstiger ST-Link V2 Mini STM32 USB-Programmier-Stick in Verbindung mit dem [STM32 ST-LINK Utility](https://www.st.com/en/development-tools/stsw-link004.html). Unter Linux oder Mac OS X kann [openocd](https://openocd.org/) verwendet werden.
 1. Verbinden Sie die Pins GND, SWCLK und SWDIO des Programmier-Sticks mit GND, JTCK bzw. JTMS auf der Wallbox-Hauptplatine.
 2. Verbinden Sie den Programmier-Stick mit dem PC, schalten Sie die Wallbox ein und starten Sie auf dem PC das STM32 ST-LINK Utility.
 3. Stellen Sie folgendes ein: Address 0x8000000, Size 0x80000, Data Width 32 bits.  
 Linux/OS X: `openocd --file interface/stlink.cfg --file target/stm32f1x.cfg -c "init" -c "reset init" -c "flash read_bank 0 GD-flash.bin 0 0x40000" -c "exit"`
 4. Wählen Sie "Connect to the target", lesen Sie den Inhalt aus und speichern Sie ihn als Datei.
 
+Alternativ kann ggf. die jeweilige GD-Firmware auch direkt beim Hersteller heruntergeladen werden. Diese Möglichkeit kann aber vom Hersteller jederzeit unterbunden werden. Wenn man diesen Weg wählt, sollte man das daher nicht auf später verschieben.
+
+Die jeweilige Version findet sich bei EN+ unter folgender Addresse https://ocpp.dev.en-plus.cn/Charge/img/file/getUpgradeFileForMesh/AC011K-AE-25_V1.2.460.hex nach Anpassung der entsprechenden Versionsnummer.
+
 ### ESP32
-Zum Auslesen und Programmieren des ESP32 benötigen Sie einen USB-Seriell-Adapter für 3,3-Volt-Signale wie den FTDI 232 Adapter und [esptool](https://github.com/espressif/esptool/releases).
+Zum Auslesen und Programmieren des ESP32 benötigen Sie einen USB-Seriell-Adapter für 3,3-Volt-Signale wie den FTDI&nbsp;232 Adapter und [esptool](https://github.com/espressif/esptool/releases).
 Es gibt massenweise Anleitungen dazu im Internet.
 Mit der Python-Kommandozeilenversion 3.1 von esptool können Sie wie folgt vorgehen:
 1. Verbinden Sie GND, TxD, RxD des USB-Seriell-Adapters mit GND, RXD0, TXD0 der Wallbox-Hauptplatine.
@@ -139,7 +145,9 @@ Achten Sie darauf, dass TxD mit RXD0 und RxD mit TXD0 verbunden ist und dass der
 Der Flash-Inhalt sollte in einer Datei namens ESP-backup-8MB.bin gespeichert werden.
 
 # Flashen der alternativen Firmware
-> :information_source:<br />Bevor Sie unsere Firmware flashen, sollten Sie eventuell mit der Original-Firmware angelegte spezielle Einstellungen wie zum Beispiel Ladepläne löschen. Am besten setzen Sie die Wallbox auf Werkszustand zurück.
+> :information_source:<br />Bevor Sie unsere Firmware flashen, sollten Sie eventuell mit der Original-Firmware angelegte spezielle Einstellungen wie zum Beispiel Ladepläne löschen. 
+> Übrig gebliebene Ladepläne können sonst zu unerwartetem Verhalten der Wallbox im späteren Betrieb führen und sind nach dem Wechsel auf die _warp-more-hardware_-Firmware nicht mehr zu entfernen und auch nicht sichtbar.
+> Daher sollten Sie die Wallbox **unbedingt** vor dem Wechsel auf ihren Werkszustand zurücksetzen.
 
 1. Um die WARP-Firmware zu flashen, lassen Sie nach dem Auslesen des ESP32 die Verbindung bestehen und löschen zunächst den Flash-Inhalt: `esptool.py --chip esp32 erase_flash`
 2. Dann laden Sie die neueste ESP32-Firmware ([warpAC011K_firmware_2_0_11_00000000_merged.bin](https://github.com/warp-more-hardware/esp32-firmware/releases/download/warpAC011K_firmware.2.0.11/warpAC011K_firmware_2_0_11_00000000_merged.bin)) herunter und flashen Sie diese: 
@@ -154,7 +162,7 @@ Das war's.
 <img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/AC011K ESP32 flash 2.jpg" alt="flash ESP32 detail 2" width="25%"/>
 
 # Von nun an _over the air_
-Auf neuere Versionen können Sie ab jetzt direkt via WiFi/OTA in der WARP-Firmware aktualisieren. Dies gelingt aber nur, wenn kein Fahrzeug angeschlossen ist.
+Auf neuere Versionen können Sie ab jetzt direkt via WiFi/OTA in der WARP-Firmware aktualisieren. Sicherheitshalber ist dies nur möglich, wenn kein Fahrzeug angeschlossen ist.
 
 Achten Sie darauf, dass Sie nur Versionen aus dem _warp-more-hardware_-Projekt verwenden.
 
@@ -186,8 +194,8 @@ Alternativ können Sie die Version auch im Ereignis-Log, das Sie in der WARP-Obe
 Suchen Sie kurz nach dem Einschalten nach `fw:`.
 Sollte Ihre Wallbox eine noch nicht getestete Version haben, wären wir über Feedback mit Angabe der Versionsnummer dankbar.
 
-Bei Bedarf kann unsere ESP32-Firmware den GD-Chip direkt mit einer unterstützten Version flashen.
-Die entsprechenden Funktionen sind bereits enthalten, wegen rechtlicher Unwägbarkeiten liefern wir aber die nötigen Firmware-Daten nicht mit.
+Bei Bedarf kann unsere ESP32-Firmware den GD-Chip direkt mit einer anderen Version der GD-Firmware flashen.
+Wegen rechtlicher Unwägbarkeiten liefern wir aber die nötigen Firmware-Daten nicht mit.
 
 Die <a href="https://ocpp.dev.en-plus.cn/Charge/img/file/getUpgradeFileForMesh/AC011K-AE-25_V1.2.460.hex" rel="noreferrer">GD-Firmware-Version 1.2.460</a> kann direkt beim Hersteller der Hardware heruntergeladen werden.
 Auf der Seite _Firmware-Aktualisierung_ in der Web-Oberfläche kann man diese Datei dann hochladen, um den GD-Chip damit zu flashen. **Achtung, auch das geschieht auf eigene Gefahr!**
@@ -200,9 +208,11 @@ Den Flashvorgang selbst können Sie dann im Web-Interface auf der _Ladecontrolle
 Der Flash-Vorgang der GD-Firmware sollte nicht länger als ein paar Minuten dauern. 
 Danach kann man dann schon mal im Ereignis-Log nachsehen ob dort eine Fehlermeldung steht (Debug-Log sichern!).
 Die Wallbox startet nach dem Flashen automatisch neu.
-Falls das Flashen nicht funktioniert hat, kann man es ohne mehr kaput machen zu können noch einmal versuchen.
+Falls das Flashen nicht funktioniert hat, kann man es, ohne mehr kaput machen zu können, noch einmal versuchen.
 
 # Der Weg zurück
+> :information_source:<br />Zuerst sollte die GD-Firmware auf den vorherigen Stand gebracht werden.
+
 Sollten Sie zu der ursprünglichen ESP32-Firmware zurückkehren wollen, gehen Sie wie folgt vor:
 1. Verbinden Sie den USB-Seriell-Adapter wie oben beschrieben und GPIO0 mit GND, um den ESP32 beim nächsten Start in den Programmiermodus zu bringen.
 2. Löschen Sie den vorhandenen Inhalt: `esptool.py --chip esp32 erase_flash`
