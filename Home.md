@@ -133,7 +133,7 @@ Linux/OS X: `openocd --file interface/stlink.cfg --file target/stm32f1x.cfg -c "
 
 Alternativ kann ggf. die jeweilige GD-Firmware auch direkt beim Hersteller heruntergeladen werden. Diese Möglichkeit kann aber vom Hersteller jederzeit unterbunden werden. Wenn man diesen Weg wählt, sollte man das daher nicht auf später verschieben.
 
-Die jeweilige Version findet sich bei EN+ unter folgender Addresse ht<span>tps://ocpp.dev.en-plus.cn/Charge/img/file/getUpgradeFileForMesh/AC011K-AE-25_V1.2.460.hex nach Anpassung der entsprechenden Versionsnummer.
+Die jeweilige Version findet sich bei EN+ unter folgender Addresse ht<span>tps://ocpp.dev.en-plus.cn/Charge/img/file/getUpgradeFileForMesh/AC011K-AE-25_V1.2.460.hex nach Anpassung der entsprechenden Versionsnummer sowie des Typs (AE/AU).
 
 ### ESP32
 Zum Auslesen und Programmieren des ESP32 benötigen Sie einen USB-Seriell-Adapter für 3,3-Volt-Signale wie den FTDI&nbsp;232 Adapter und [esptool](https://github.com/espressif/esptool/releases).
