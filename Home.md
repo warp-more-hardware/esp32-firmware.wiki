@@ -160,6 +160,8 @@ Der Flash-Inhalt sollte in einer Datei namens ESP-backup-8MB.bin gespeichert wer
 
 Das war's.
 
+> :warning:<br />Wir empfehlen auch die GD-Firmware auf eine von uns getestete Version zu bringen. Mehr dazu auf der [Firmware Seite](https://github.com/warp-more-hardware/esp32-firmware/wiki/Firmware#unterst%C3%BCtzte-gd-firmwares)
+
 <img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/AC011K ESP32 flash.jpg" alt="How to connect the serial adapter to flash the ESP32" width="47%"/>
 <img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/AC011K ESP32 flash 1.jpg" alt="flash ESP32 detail 1" width="25%"/>
 <img src="https://github.com/warp-more-hardware/esp32-firmware/blob/master/documentation/AC011K/img/AC011K ESP32 flash 2.jpg" alt="flash ESP32 detail 2" width="25%"/>
