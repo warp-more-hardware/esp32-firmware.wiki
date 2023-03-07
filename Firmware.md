@@ -41,7 +41,12 @@ Bei Bedarf kann unsere ESP32-Firmware den GD-Chip direkt mit einer anderen Versi
 Wegen rechtlicher Unwägbarkeiten liefern wir aber die nötigen Firmware-Daten nicht mit.
 
 Die <a href="https://ocpp.dev.en-plus.cn/Charge/img/file/getUpgradeFileForMesh/AC011K-AE-25_V1.2.460.hex" rel="noreferrer">GD-Firmware-Version 1.2.460</a> kann direkt beim Hersteller der Hardware heruntergeladen werden.
-Auf der Seite _Firmware-Aktualisierung_ in der Web-Oberfläche kann man diese Datei dann hochladen, um den GD-Chip damit zu flashen. **Achtung, auch das geschieht auf eigene Gefahr!**
+Auf der Seite _Firmware-Aktualisierung_ in der Web-Oberfläche kann man diese Datei dann hochladen, um den GD-Chip damit zu flashen.
+
+Nach dem Hochladen der Firmware startet (sofern kein Auto angesteckt ist) innerhalb weniger Sekunden der Flash-Vorgang. Der LED-Streifen beginnt grün zu flackern.  
+Der Vorgang kann aber auch über den _Neu flashen_ Knopf ganz unten auf der Ladecontroller Seite explizit angestoßen werden.
+> :warning:<br />**Achtung, auch das geschieht auf eigene Gefahr!**
+
 <!--
 Allerdings kann jeder die Firmware selbst kompilieren (siehe [software/README.md](https://github.com/warp-more-hardware/esp32-firmware/blob/master/software/README.md)) und zuvor das [GD-firmware-downloader.sh](https://github.com/warp-more-hardware/esp32-firmware/blob/master/software/GD-firmware-downloader.sh)-Script ausführen, um die GD-Firmware in der empfohlenen Version herunterzuladen.
 Wenn Sie vor dem Kompilieren die Umgebungvariable `export PLATFORMIO_BUILD_FLAGS='-DGD_FLASH'` setzen, wird die WARP-Firmware mit der Fähigkeit zum Flashen des GD gebaut.
